@@ -1,3 +1,4 @@
+```mermaid
 classDiagram
     class Assinante {
         -celular: String
@@ -55,4 +56,5 @@ classDiagram
     Assinatura "1" *-- "1" PedidoPlano : contem >
     PedidoPlano "1" o-- "1..*" Refeicao : seleciona >
     Assinatura "1" *-- "1" EnderecoEntrega : utiliza >
-    Assinatura "1" *-- "1" PagamentoCartao : realiza
+    Assinatura "1" *-- "1" PagamentoCartao : realiza >
+```
