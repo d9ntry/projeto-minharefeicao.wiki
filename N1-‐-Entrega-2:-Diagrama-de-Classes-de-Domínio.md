@@ -1,6 +1,7 @@
-### Processo de Construção (Baseado no Material de Apoio)
+*Lucas Oliveira*
+*RA: 10736078*
 
-A elaboração deste modelo seguiu o método simplificado orientado para a modelagem de domínio:
+### Processo de Construção (Baseado no Material de Apoio)
 
 A elaboração deste modelo seguiu o método simplificado orientado para a modelagem de domínio:
 
@@ -72,6 +73,8 @@ classDiagram
     Assinatura "1" *-- "1" EnderecoEntrega : utiliza >
     Assinatura "1" *-- "1" PagamentoCartao : realiza >
 ```
+---
+
 ### Especificação do Modelo e Dicionário de Classes
 
 ## Dicionário de Classes e Atributos
