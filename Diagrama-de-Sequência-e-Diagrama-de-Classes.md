@@ -14,116 +14,113 @@
 
 ```mermaid
 classDiagram
+    direction TD
 
-    namespace Camada_de_Dominio_Entidades {
-        class Assinante {
-            -String celular
-            +getCelular() String
-            +ativarConta() void
-        }
-
-        class CodigoVerificacao {
-            -String codigo
-            -Date dataCriacao
-            -int tentativas
-            -boolean foiValidado
-            +validar(String pin) boolean
-            +getPin() String
-        }
-
-        class PlanoAssinatura {
-            -String nomePlano
-            -double preco
-            -int limiteRefeicoes
-            -String frequenciaEntrega
-            +getLimiteRefeicoes() int
-        }
-
-        class PreferenciaAlimentar {
-            -String tipoDieta
-            -String restricaoAlergia
-        }
-
-        class Refeicao {
-            -String nomePrato
-            -String descricao
-            -String categoria
-            -boolean ehExtra
-            -double precoExtra
-            +getPrecoExtra() double
-        }
-
-        class Cardapio {
-            -Date dataAtualizacao
-            +getRefeicoesDisponiveis() List~Refeicao~
-        }
-
-        class ItemPedido {
-            -int quantidade
-            +getSubtotal() double
-        }
-
-        class PedidoPlano {
-            -Date dataSelecao
-            -int quantidadeItensTotal
-            +addItem(ItemPedido item) void
-            +setPreferencias(List~PreferenciaAlimentar~ list) void
-            +validarLimiteExtrapolado(int qtd) boolean
-            +calcularValorTotal() double
-        }
-
-        class EnderecoEntrega {
-            -String logradouro
-            -String numero
-            -String cep
-            -String bairro
-        }
-
-        class CartaoCredito {
-            -String nomeTitular
-            -String numeroCartao
-            -String validade
-            -String cvv
-        }
-
-        class Pagamento {
-            -double valorTotal
-            -Date dataPagamento
-            -String codigoAutorizacao
-            -String status
-        }
-
-        class Assinatura {
-            -String numeroProtocolo
-            -String status
-            -Date dataInicio
-            -Date dataPrimeiraEntrega
-            +gerarProtocoloEPrevisao() String
-        }
+    class Assinante {
+        -String celular
+        +getCelular() String
+        +ativarConta() void
     }
 
-    namespace Camada_de_Servico_e_Repositorios {
-        class ColecaoAssinantes {
-            +buscarOuCriar(String celular) Assinante
-        }
+    class CodigoVerificacao {
+        -String codigo
+        -Date dataCriacao
+        -int tentativas
+        -boolean foiValidado
+        +validar(String pin) boolean
+        +getPin() String
+    }
 
-        class ctlAutenticacao {
-            +solicitarCodigo(String celular) void
-            +validarPin(String celular, String pin) boolean
-        }
+    class PlanoAssinatura {
+        -String nomePlano
+        -double preco
+        -int limiteRefeicoes
+        -String frequenciaEntrega
+        +getLimiteRefeicoes() int
+    }
 
-        class ctlPedido {
-            +iniciarPedido(String planoId) PedidoPlano
-            +adicionarItem(String refeicaoId, int qtd) void
-        }
+    class PreferenciaAlimentar {
+        -String tipoDieta
+        -String restricaoAlergia
+    }
 
-        class ctlAssinatura {
-            +finalizarContratacao(PedidoPlano pedido, EnderecoEntrega end, CartaoCredito cartao) Assinatura
-        }
+    class Refeicao {
+        -String nomePrato
+        -String descricao
+        -String categoria
+        -boolean ehExtra
+        -double precoExtra
+        +getPrecoExtra() double
+    }
 
-        class operadoraCartao {
-            +autorizarTransacao(CartaoCredito cartao, double valor) String
-        }
+    class Cardapio {
+        -Date dataAtualizacao
+        +getRefeicoesDisponiveis() List~Refeicao~
+    }
+
+    class ItemPedido {
+        -int quantidade
+        +getSubtotal() double
+    }
+
+    class PedidoPlano {
+        -Date dataSelecao
+        -int quantidadeItensTotal
+        +addItem(ItemPedido item) void
+        +setPreferencias(List~PreferenciaAlimentar~ list) void
+        +validarLimiteExtrapolado(int qtd) boolean
+        +calcularValorTotal() double
+    }
+
+    class EnderecoEntrega {
+        -String logradouro
+        -String numero
+        -String cep
+        -String bairro
+    }
+
+    class CartaoCredito {
+        -String nomeTitular
+        -String numeroCartao
+        -String validade
+        -String cvv
+    }
+
+    class Pagamento {
+        -double valorTotal
+        -Date dataPagamento
+        -String codigoAutorizacao
+        -String status
+    }
+
+    class Assinatura {
+        -String numeroProtocolo
+        -String status
+        -Date dataInicio
+        -Date dataPrimeiraEntrega
+        +gerarProtocoloEPrevisao() String
+    }
+
+    class ColecaoAssinantes {
+        +buscarOuCriar(String celular) Assinante
+    }
+
+    class ctlAutenticacao {
+        +solicitarCodigo(String celular) void
+        +validarPin(String celular, String pin) boolean
+    }
+
+    class ctlPedido {
+        +iniciarPedido(String planoId) PedidoPlano
+        +adicionarItem(String refeicaoId, int qtd) void
+    }
+
+    class ctlAssinatura {
+        +finalizarContratacao(PedidoPlano pedido, EnderecoEntrega end, CartaoCredito cartao) Assinatura
+    }
+
+    class operadoraCartao {
+        +autorizarTransacao(CartaoCredito cartao, double valor) String
     }
 
     Assinante "1" -- "0..*" CodigoVerificacao
