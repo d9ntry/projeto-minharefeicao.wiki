@@ -1,3 +1,6 @@
+*Lucas Oliveira*
+*RA: 10736078*
+
 ### 1. Diagramas de Sequência de Projeto
 
 ## UC01 — Autenticar no Aplicativo (SMS)
