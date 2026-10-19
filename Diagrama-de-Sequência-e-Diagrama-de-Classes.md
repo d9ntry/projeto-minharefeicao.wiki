@@ -126,20 +126,20 @@ classDiagram
         }
     }
 
-    %% Relacionamentos e Multiplicidades Corrigidos
-    Assinante "1" -- "0..*" CodigoVerificacao : solicita
-    Assinante "1" -- "0..*" Assinatura : possui
-    ColecaoAssinantes "1" o-- "0..*" Assinante : gerencia
+    Assinante "1" -- "0..*" CodigoVerificacao
+    Assinante "1" -- "0..*" Assinatura
+    ColecaoAssinantes "1" o-- "0..*" Assinante
 
-    Assinatura "1" *-- "1" PedidoPlano : compoe
-    Assinatura "1" *-- "1" EnderecoEntrega : compoe
-    Assinatura "1" *-- "1" Pagamento : realiza
-    Assinatura "1" o-- "1" PlanoAssinatura : vincula
+    Assinatura "1" *-- "1" PedidoPlano
+    Assinatura "1" *-- "1" EnderecoEntrega
+    Assinatura "1" *-- "1" Pagamento
+    Assinatura "1" o-- "1" PlanoAssinatura
 
-    PedidoPlano "1" *-- "1..*" ItemPedido : compoe
-    ItemPedido "1" --> "1" Refeicao : referencia
+    PedidoPlano "1" *-- "1..*" ItemPedido
+    ItemPedido "1" --> "1" Refeicao
 
-    PedidoPlano "1" o-- "0..*" PreferenciaAlimentar : possui
-    Cardapio "1" o-- "0..*" Refeicao : disponibiliza
+    PedidoPlano "1" o-- "0..*" PreferenciaAlimentar
+    Cardapio "1" o-- "0..*" Refeicao
 
-    Pagamento "1" --> "1" CartaoCredito :
+    Pagamento "1" --> "1" CartaoCredito
+    operadoraCartao ..> CartaoCredito
