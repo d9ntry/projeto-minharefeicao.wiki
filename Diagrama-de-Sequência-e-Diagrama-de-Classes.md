@@ -12,137 +12,134 @@
 
 ### 2. Diagrama de Classes de Projeto
 
-@startuml
+```mermaid
+classDiagram
 
-package "Camada de Dominio / Entidades" {
+    namespace Camada_de_Dominio_Entidades {
+        class Assinante {
+            -String celular
+            +getCelular() String
+            +ativarConta() void
+        }
 
-    class Assinante «Entidade» {
-        - celular : String
-        + getCelular() : String
-        + ativarConta() : void
+        class CodigoVerificacao {
+            -String codigo
+            -Date dataCriacao
+            -int tentativas
+            -boolean foiValidado
+            +validar(String pin) boolean
+            +getPin() String
+        }
+
+        class PlanoAssinatura {
+            -String nomePlano
+            -double preco
+            -int limiteRefeicoes
+            -String frequenciaEntrega
+            +getLimiteRefeicoes() int
+        }
+
+        class PreferenciaAlimentar {
+            -String tipoDieta
+            -String restricaoAlergia
+        }
+
+        class Refeicao {
+            -String nomePrato
+            -String descricao
+            -String categoria
+            -boolean ehExtra
+            -double precoExtra
+            +getPrecoExtra() double
+        }
+
+        class Cardapio {
+            -Date dataAtualizacao
+            +getRefeicoesDisponiveis() List~Refeicao~
+        }
+
+        class ItemPedido {
+            -int quantidade
+            +getSubtotal() double
+        }
+
+        class PedidoPlano {
+            -Date dataSelecao
+            -int quantidadeItensTotal
+            +addItem(ItemPedido item) void
+            +setPreferencias(List~PreferenciaAlimentar~ list) void
+            +validarLimiteExtrapolado(int qtd) boolean
+            +calcularValorTotal() double
+        }
+
+        class EnderecoEntrega {
+            -String logradouro
+            -String numero
+            -String cep
+            -String bairro
+        }
+
+        class CartaoCredito {
+            -String nomeTitular
+            -String numeroCartao
+            -String validade
+            -String cvv
+        }
+
+        class Pagamento {
+            -double valorTotal
+            -Date dataPagamento
+            -String codigoAutorizacao
+            -String status
+        }
+
+        class Assinatura {
+            -String numeroProtocolo
+            -String status
+            -Date dataInicio
+            -Date dataPrimeiraEntrega
+            +gerarProtocoloEPrevisao() String
+        }
     }
 
-    class CodigoVerificacao «Entidade» {
-        - codigo : String
-        - dataCriacao : Date
-        - tentativas : int
-        - foiValidado : boolean
-        + validar(pin: String) : boolean
-        + getPin() : String
+    namespace Camada_de_Servico_e_Repositorios {
+        class ColecaoAssinantes {
+            +buscarOuCriar(String celular) Assinante
+        }
+
+        class ctlAutenticacao {
+            +solicitarCodigo(String celular) void
+            +validarPin(String celular, String pin) boolean
+        }
+
+        class ctlPedido {
+            +iniciarPedido(String planoId) PedidoPlano
+            +adicionarItem(String refeicaoId, int qtd) void
+        }
+
+        class ctlAssinatura {
+            +finalizarContratacao(PedidoPlano pedido, EnderecoEntrega end, CartaoCredito cartao) Assinatura
+        }
+
+        class operadoraCartao {
+            +autorizarTransacao(CartaoCredito cartao, double valor) String
+        }
     }
 
-    class PlanoAssinatura «Entidade» {
-        - nomePlano : String
-        - preco : double
-        - limiteRefeicoes : int
-        - frequenciaEntrega : String
-        + getLimiteRefeicoes() : int
-    }
+    %% Relacionamentos e Multiplicidades Corrigidos
+    Assinante "1" -- "0..*" CodigoVerificacao : solicita
+    Assinante "1" -- "0..*" Assinatura : possui
+    ColecaoAssinantes "1" o-- "0..*" Assinante : gerencia
 
-    class PreferenciaAlimentar «Entidade» {
-        - tipoDieta : String
-        - restricaoAlergia : String
-    }
+    Assinatura "1" *-- "1" PedidoPlano : compoe
+    Assinatura "1" *-- "1" EnderecoEntrega : compoe
+    Assinatura "1" *-- "1" Pagamento : realiza
+    Assinatura "1" o-- "1" PlanoAssinatura : vincula
 
-    class Refeicao «Entidade» {
-        - nomePrato : String
-        - descricao : String
-        - categoria : String
-        - ehExtra : boolean
-        - precoExtra : double
-        + getPrecoExtra() : double
-    }
+    PedidoPlano "1" *-- "1..*" ItemPedido : compoe
+    ItemPedido "1" --> "1" Refeicao : referencia
 
-    class Cardapio «Entidade» {
-        - dataAtualizacao : Date
-        + getRefeicoesDisponiveis() : List<Refeicao>
-    }
+    PedidoPlano "1" o-- "0..*" PreferenciaAlimentar : possui
+    Cardapio "1" o-- "0..*" Refeicao : disponibiliza
 
-    class ItemPedido «Entidade» {
-        - quantidade : int
-        + getSubtotal() : double
-    }
-
-    class PedidoPlano «Entidade» {
-        - dataSelecao : Date
-        - quantidadeItensTotal : int
-        + addItem(item: ItemPedido) : void
-        + setPreferencias(list: List<PreferenciaAlimentar>) : void
-        + validarLimiteExtrapolado(qtd: int) : boolean
-        + calcularValorTotal() : double
-    }
-
-    class EnderecoEntrega «Entidade» {
-        - logradouro : String
-        - numero : String
-        - cep : String
-        - bairro : String
-    }
-
-    class CartaoCredito «Entidade» {
-        - nomeTitular : String
-        - numeroCartao : String
-        - validade : String
-        - cvv : String
-    }
-
-    class Pagamento «Entidade» {
-        - valorTotal : double
-        - dataPagamento : Date
-        - codigoAutorizacao : String
-        - status : String
-    }
-
-    class Assinatura «Entidade» {
-        - numeroProtocolo : String
-        - status : String
-        - dataInicio : Date
-        - dataPrimeiraEntrega : Date
-        + gerarProtocoloEPrevisao() : String
-    }
-}
-
-package "Camada de Servico e Repositorios" {
-
-    class ColecaoAssinantes «Collection» {
-        + buscarOuCriar(celular: String) : Assinante
-    }
-
-    class ctlAutenticacao «Controle» {
-        + solicitarCodigo(celular: String) : void
-        + validarPin(celular: String, pin: String) : boolean
-    }
-
-    class ctlPedido «Controle» {
-        + iniciarPedido(planoId: String) : PedidoPlano
-        + adicionarItem(refeicaoId: String, qtd: int) : void
-    }
-
-    class ctlAssinatura «Controle» {
-        + finalizarContratacao(pedido: PedidoPlano, end: EnderecoEntrega, cartao: CartaoCredito) : Assinatura
-    }
-
-    class operadoraCartao «Fronteira» {
-        + autorizarTransacao(cartao: CartaoCredito, valor: double) : String
-    }
-}
-
-Assinante "1" -- "0..*" CodigoVerificacao : solicita >
-Assinante "1" -- "0..*" Assinatura : possui >
-ColecaoAssinantes "1" o-- "0..*" Assinante : gerencia >
-
-Assinatura "1" *-- "1" PedidoPlano : compoe >
-Assinatura "1" *-- "1" EnderecoEntrega : compoe >
-Assinatura "1" *-- "1" Pagamento : realiza >
-Assinatura "1" o-- "1" PlanoAssinatura : vincula >
-
-PedidoPlano "1" *-- "1..*" ItemPedido : compoe >
-ItemPedido "1" --> "1" Refeicao : referencia >
-
-PedidoPlano "1" o-- "0..*" PreferenciaAlimentar : possui >
-Cardapio "1" o-- "0..*" Refeicao : disponibiliza >
-
-Pagamento "1" --> "1" CartaoCredito : utiliza >
-operadoraCartao ..> CartaoCredito : processa >
-
-@enduml
+    Pagamento "1" --> "1" CartaoCredito :
