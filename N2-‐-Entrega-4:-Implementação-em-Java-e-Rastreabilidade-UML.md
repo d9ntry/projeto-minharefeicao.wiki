@@ -8,7 +8,7 @@
 ---
 
 ## 1. Vídeo Demonstrativo
-* [Link para o vídeo explicativo (Execução Java, Rastreabilidade UML e Persistência CSV)](COLE_AQUI_O_LINK_DO_SEU_VIDEO)
+* [Link para o vídeo explicativo](https://www.youtube.com/watch?v=EwKDwZeqN3o)
 
 ---
 
